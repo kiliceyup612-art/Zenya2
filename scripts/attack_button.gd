@@ -7,4 +7,7 @@ func _ready():
     pressed.connect(_on_attack_pressed)
 
 func _on_attack_pressed():
-    attack_pressed.emit()
+    var player = get_node_or_null("/root/World/Player")
+
+    if player:
+        player.attack()
