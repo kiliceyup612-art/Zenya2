@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/mobile_controls.tscn" id="2_controls"]
 
@@ -9,7 +9,11 @@ size = Vector3(40, 0.2, 40)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
 size = Vector3(40, 0.2, 40)
+[sub_resource type="BoxMesh" id="BoxMesh_dummy"]
+size = Vector3(1, 1.8, 1)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_dummy"]
+size = Vector3(1, 1.8, 1)
 [node name="World" type="Node3D"]
 
 [node name="Floor" type="StaticBody3D" parent="."]
@@ -35,4 +39,6 @@ rotation_degrees = Vector3(-45, -30, 0)
 position = Vector3(0, 0.9, -3)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="TrainingDummy"]
-mesh = SubResource("BoxMesh_floor")
+mesh = SubResource("BoxMesh_dummy")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrainingDummy"]
+shape = SubResource("BoxShape3D_dummy")
