@@ -13,7 +13,15 @@ func attack():
         return
 
     can_attack = false
-    attack_requested.emit(damage, attack_range)
+
+    var player = get_parent()
+    var target = player.get_node_or_null("../TrainingDummy")
+
+    if target:
+        var distance = player.global_position.distance_to(target.global_position)
+
+        if distance <= attack_range:
+            print("EĞİTİM KUKLASINA 10 HASAR!")
 
     await get_tree().create_timer(cooldown).timeout
     can_attack = true
