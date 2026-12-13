@@ -19,3 +19,5 @@ mesh = SubResource("CapsuleMesh_player")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("CapsuleShape_player")
+[node name="Combat" type="Node" parent="."]
+script = ExtResource("2_combat")
