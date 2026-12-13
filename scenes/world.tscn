@@ -21,8 +21,8 @@ shape = SubResource("BoxShape3D_floor")
 [node name="Player" parent="." instance=ExtResource("1_player")]
 position = Vector3(0, 1, 0)
 
-[node name="Camera3D" type="Camera3D" parent="."]
-position = Vector3(0, 8, 12)
+[node name="Camera3D" type="Camera3D" parent="Player"]
+position = Vector3(0, 6, 8)
 rotation_degrees = Vector3(-30, 0, 0)
 current = true
 
