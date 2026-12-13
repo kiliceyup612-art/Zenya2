@@ -31,3 +31,8 @@ current = true
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 rotation_degrees = Vector3(-45, -30, 0)
 [node name="MobileControls" parent="." instance=ExtResource("2_controls")]
+[node name="TrainingDummy" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.9, -3)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TrainingDummy"]
+mesh = SubResource("BoxMesh_floor")
