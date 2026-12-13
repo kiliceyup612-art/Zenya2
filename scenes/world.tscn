@@ -30,3 +30,4 @@ current = true
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 rotation_degrees = Vector3(-45, -30, 0)
+[node name="MobileControls" parent="." instance=ExtResource("2_controls")]
