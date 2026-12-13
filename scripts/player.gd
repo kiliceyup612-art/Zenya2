@@ -15,6 +15,12 @@ func _physics_process(delta):
     if Input.is_key_pressed(KEY_D):
         direction.x += 1
 
+    var joystick = get_node_or_null("/root/World/MobileControls/HUD/Joystick")
+
+    if joystick:
+        direction.x = joystick.joystick_vector.x
+        direction.z = joystick.joystick_vector.y
+
     direction = direction.normalized()
 
     velocity.x = direction.x * speed
