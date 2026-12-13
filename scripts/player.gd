@@ -3,6 +3,8 @@ extends CharacterBody3D
 @export var speed: float = 5.0
 @export var gravity: float = 9.8
 
+@onready var combat = $Combat
+
 func _physics_process(delta):
     var direction = Vector3.ZERO
 
@@ -17,7 +19,7 @@ func _physics_process(delta):
 
     var joystick = get_node_or_null("/root/World/MobileControls/HUD/Joystick")
 
-    if joystick:
+    if joystick and joystick.joystick_vector.length() > 0:
         direction.x = joystick.joystick_vector.x
         direction.z = joystick.joystick_vector.y
 
@@ -30,3 +32,6 @@ func _physics_process(delta):
         velocity.y -= gravity * delta
 
     move_and_slide()
+
+func attack():
+    combat.attack()
